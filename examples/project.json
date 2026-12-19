@@ -1,0 +1,69 @@
+{
+  "name": "devkit",
+  "description": "Offline developer workflow automation toolkit written in Python (stdlib only).",
+  "features": [
+    "Organize a folder by file extension with a safe dry-run default",
+    "Scaffold new projects from built-in templates",
+    "Check local toolchain versions and required commands",
+    "Create and restore zip backups with SHA-256 manifests",
+    "Generate README files from a small JSON spec",
+    "Audit a repository for missing files, large files and hard-coded secrets"
+  ],
+  "requirements": [
+    "Python 3.10 or newer",
+    "No third-party dependencies"
+  ],
+  "install": "git clone https://github.com/EruZerion/developer-automation-toolkit.git\ncd developer-automation-toolkit",
+  "commands": [
+    {
+      "name": "organize",
+      "description": "Sort files into category folders (dry-run by default).",
+      "example": "python -m devkit organize ./downloads --apply"
+    },
+    {
+      "name": "scaffold",
+      "description": "Generate a project skeleton from a built-in template.",
+      "example": "python -m devkit scaffold python-cli ./my-tool --name my-tool"
+    },
+    {
+      "name": "envcheck",
+      "description": "Check python/node/git versions and required commands.",
+      "example": "python -m devkit envcheck --require docker --json"
+    },
+    {
+      "name": "backup",
+      "description": "Zip a directory together with a SHA-256 manifest.",
+      "example": "python -m devkit backup ./src -o ./backups/src.zip"
+    },
+    {
+      "name": "restore",
+      "description": "Safely restore a backup archive.",
+      "example": "python -m devkit restore ./backups/src.zip ./restored"
+    },
+    {
+      "name": "readme",
+      "description": "Generate a README from a project.json spec.",
+      "example": "python -m devkit readme ./project.json -o README.md"
+    },
+    {
+      "name": "audit",
+      "description": "Audit a repository for missing files, large files and secrets.",
+      "example": "python -m devkit audit . --json"
+    }
+  ],
+  "structure": [
+    "devkit/",
+    "tests/",
+    "examples/",
+    "README.md"
+  ],
+  "testing": "python -m unittest discover -s tests -v",
+  "roadmap": [
+    "Plugin-style templates",
+    "Incremental backups",
+    "More secret patterns",
+    "Packaging as a console script"
+  ],
+  "license": "MIT",
+  "author": "EruZerion"
+}
