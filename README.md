@@ -11,6 +11,12 @@ credentials.
 It is built with the Python standard library only - no `pip install` step, no
 network access and no hidden runtime requirements.
 
+## 📸 Preview
+
+![preview](docs/preview-developer-automation-toolkit.png)
+
+Keluaran nyata dari `python -m devkit --version`, `envcheck` dan `audit .`.
+
 ## Features
 
 - **Organize by extension** - group files into `images/`, `documents/`, `code/`,
